@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth bg-[#030303]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>CMN WebDesigner | Agenție Premium de Web Design</title>
+    <meta name="description" content="Design curat. Aspect premium. Optimizate pentru telefon. Lansăm afacerea ta online la cel mai înalt standard.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="CMN WebDesigner | Agenție Digitală">
+    <meta property="og:description" content="Creăm site-uri moderne pentru afaceri mici.">
+    <meta property="og:image" content="https://placehold.co/1200x630/030303/d4af37?text=CMN+Studio">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "CMN WebDesigner",
+      "description": "Agenție de web design specializată în site-uri premium.",
+      "url": "https://cmnwebdesigner.ro",
+      "address": { "@type": "PostalAddress", "addressCountry": "RO" }
+    }
+    </script>
+
+    <!-- Google Fonts: Syne & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: '#030303',
+                        surface: '#0a0a0a',
+                        surfaceLight: '#111111',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#A68828',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Cursor Custom Architectural --- */
+        @media (pointer: fine) {
+            body, a, button { cursor: none !important; }
+        }
+
+        .cursor-dot {
+            position: fixed;
+            top: 0; left: 0;
+            width: 4px; height: 4px;
+            background-color: #D4AF37;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                        height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.3s ease;
+            will-change: transform, width, height;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Efect de Hover pe Cursor (Se transforma in linie) */
+        .cursor-hover .cursor-dot {
+            width: 32px;
+            height: 2px;
+            background-color: #fff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        @media (pointer: coarse) {
+            .cursor-dot { display: none !important; }
+            body, a, button { cursor: auto !important; }
+        }
+
+        /* --- Grid Background Subtil --- */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+        }
+
+        /* --- Typography & Text Effects --- */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+            transition: all 0.5s ease;
+        }
+        
+        .group:hover .text-outline, .hover-trigger:hover .text-outline {
+            color: #D4AF37;
+            -webkit-text-stroke: 1px #D4AF37;
+        }
+
+        /* --- Animatii Reveal la Scroll --- */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* --- Cards Hover Effects (Bento) --- */
+        .bento-card {
+            background: linear-gradient(145deg, #0a0a0a 0%, #050505 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .bento-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        /* Scrollbar Invizibila/Eleganta */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        /* Portofoliu Imagine Hover */
+        .portfolio-img-wrapper {
+            overflow: hidden;
+        }
+        .portfolio-img-wrapper img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .portfolio-card:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-black">
+
+    <!-- Cursor Point -->
+    <div class="cursor-dot" id="cursor"></div>
+
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-6 md:px-12 border-b border-transparent">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+            
+            <!-- Logo Top -->
+            <a href="#" class="hover-trigger relative z-50 flex items-center gap-2">
+                <div class="w-2 h-2 bg-gold"></div>
+                <span class="text-xl md:text-2xl font-display font-bold tracking-tight text-white uppercase leading-none">CMN<span class="text-gray-500 font-light text-sm ml-1">STUDIO</span></span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center space-x-10 bg-surface/80 backdrop-blur-md px-8 py-3 rounded-full border border-white/5">
+                <a href="#servicii" class="text-xs font-sans tracking-[0.1em] text-gray-400 hover:text-white uppercase transition-colors hover-trigger">Servicii</a>
+                <a href="#portofoliu" class="text-xs font-sans tracking-[0.1em] text-gray-400 hover:text-white uppercase transition-colors hover-trigger">Portofoliu</a>
+                <a href="#despre" class="text-xs font-sans tracking-[0.1em] text-gray-400 hover:text-white uppercase transition-colors hover-trigger">Despre</a>
+            </nav>
+
+            <!-- Buton Contact Desktop -->
+            <div class="hidden md:block relative z-50">
+                <a href="#contact" class="hover-trigger px-6 py-3 bg-white text-black font-sans text-xs font-bold uppercase tracking-[0.1em] rounded-full hover:bg-gold transition-colors duration-300 flex items-center gap-2">
+                    Start Proiect
+                </a>
+            </div>
+
+            <!-- Mobile Menu Btn -->
+            <button id="mobile-btn" class="md:hidden hover-trigger w-12 h-12 flex flex-col items-end justify-center gap-[6px] z-[60] relative">
+                <span class="block w-8 h-[2px] bg-white transition-transform duration-300"></span>
+                <span class="block w-5 h-[2px] bg-gold transition-all duration-300"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-[#030303] z-40 flex flex-col justify-center px-8 opacity-0 pointer-events-none transition-all duration-500">
+            <!-- Grid decorativ mobil -->
+            <div class="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none"></div>
+            
+            <nav class="flex flex-col space-y-8 relative z-10">
+                <a href="#servicii" class="mobile-link text-5xl font-display font-bold text-white hover:text-gold transition-colors">Servicii<span class="text-gold">.</span></a>
+                <a href="#portofoliu" class="mobile-link text-5xl font-display font-bold text-white hover:text-gold transition-colors">Portofoliu<span class="text-gold">.</span></a>
+                <a href="#despre" class="mobile-link text-5xl font-display font-bold text-white hover:text-gold transition-colors">Despre<span class="text-gold">.</span></a>
+            </nav>
+            <div class="absolute bottom-12 left-8 flex gap-6 relative z-10 mt-12">
+                <a href="https://wa.me/40700000000" class="text-white text-3xl"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="text-white text-3xl"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+            <!-- Background Elements -->
+            <div class="absolute inset-0 bg-grid-pattern opacity-50 z-0"></div>
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gold/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
+
+            <div class="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10 w-full text-center flex flex-col items-center">
+                
+                <div class="reveal-up inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-10">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
+                    </span>
+                    <span class="text-[10px] md:text-xs font-sans tracking-[0.2em] uppercase text-gray-300">Agenție de Web Design</span>
+                </div>
+
+                <!-- Text Masiv -->
+                <h1 class="text-5xl sm:text-7xl md:text-[6rem] lg:text-[8rem] font-display font-bold leading-[0.9] tracking-tight mb-8">
+                    <span class="block reveal-up reveal-delay-1 text-outline">CREEZ SITE-URI</span>
+                    <span class="block reveal-up reveal-delay-2">MODERNE PENTRU</span>
+                    <span class="block reveal-up reveal-delay-3 text-gold">AFACERI MICI.</span>
+                </h1>
+
+                <p class="reveal-up reveal-delay-3 text-base md:text-xl font-sans font-light text-gray-400 max-w-2xl mx-auto mb-12">
+                    Design impecabil. Aspect premium. Optimizate 100% pentru telefon. Lansăm afacerea ta online la standarde de top, fără compromisuri.
+                </p>
+
+                <div class="reveal-up reveal-delay-3 flex flex-col sm:flex-row gap-6 items-center">
+                    <a href="https://wa.me/40700000000" target="_blank" class="hover-trigger group relative px-8 py-4 bg-white text-black rounded-full font-sans text-sm font-bold uppercase tracking-[0.1em] overflow-hidden">
+                        <span class="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+                            Discută pe WhatsApp
+                            <i class="fab fa-whatsapp text-lg"></i>
+                        </span>
+                        <div class="absolute inset-0 bg-gold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+                    </a>
+                    <a href="#portofoliu" class="hover-trigger text-sm font-sans tracking-[0.1em] uppercase text-white hover:text-gold transition-colors pb-1 border-b border-transparent hover:border-gold">
+                        Vezi Lucrările
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 reveal-up">
+                <span class="text-[9px] font-sans uppercase tracking-[0.3em] text-gray-500">Scroll</span>
+                <div class="w-[1px] h-12 bg-white/10 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1/2 bg-gold animate-[scrollDown_1.5s_infinite]"></div>
+                </div>
+            </div>
+            <style>
+                @keyframes scrollDown {
+                    0% { transform: translateY(-100%); }
+                    100% { transform: translateY(200%); }
+                }
+            </style>
+        </section>
+
+        <div class="py-6 border-y border-white/5 bg-surfaceLight overflow-hidden flex relative z-20">
+            <div class="animate-marquee whitespace-nowrap flex gap-12 items-center">
+                <span class="text-4xl md:text-6xl font-display font-bold text-outline uppercase">Design Premium</span>
+                <i class="fas fa-asterisk text-gold text-xl"></i>
+                <span class="text-4xl md:text-6xl font-display font-bold text-outline uppercase">Mobile First</span>
+                <i class="fas fa-asterisk text-gold text-xl"></i>
+                <span class="text-4xl md:text-6xl font-display font-bold text-outline uppercase">Fără Buguri</span>
+                <i class="fas fa-asterisk text-gold text-xl"></i>
+                <span class="text-4xl md:text-6xl font-display font-bold text-outline uppercase">Suport Dedicat</span>
+                <i class="fas fa-asterisk text-gold text-xl"></i>
+                <!-- Duplicate for seamless scroll -->
+                <span class="text-4xl md:text-6xl font-display font-bold text-outline uppercase">Design Premium</span>
+                <i class="fas fa-asterisk text-gold text-xl"></i>
+                <span class="text-4xl md:text-6xl font-display font-bold text-outline uppercase">Mobile First</span>
+                <i class="fas fa-asterisk text-gold text-xl"></i>
+            </div>
+        </div>
+
+        <section id="servicii" class="py-32 px-6 md:px-12 relative">
+            <div class="max-w-[1600px] mx-auto">
+                <div class="mb-20 reveal-up flex flex-col md:flex-row justify-between items-end gap-6">
+                    <h2 class="text-5xl md:text-7xl font-display font-bold leading-none">Ce putem <br><span class="text-gold">construi.</span></h2>
+                    <p class="text-gray-400 font-sans max-w-sm text-sm leading-relaxed">Nu facem doar site-uri. Creăm experiențe digitale gândite să convertească vizitatorii în clienți reali pentru afacerea ta.</p>
+                </div>
+
+                <!-- Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+                    
+                    <!-- Card Mare -->
+                    <div class="bento-card rounded-2xl p-8 md:col-span-2 flex flex-col justify-between group hover-trigger reveal-up">
+                        <div class="flex justify-between items-start">
+                            <span class="text-gold text-4xl"><i class="fas fa-laptop-code"></i></span>
+                            <span class="text-xs font-sans tracking-[0.2em] text-gray-500 uppercase">01</span>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl md:text-4xl font-display font-bold mb-3">Site-uri de Prezentare</h3>
+                            <p class="text-gray-400 font-sans text-sm md:text-base max-w-md">Design modern, structură clară și pagini dedicate afacerii tale. Perfect pentru a-ți afișa serviciile cu mândrie.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Mic 1 -->
+                    <div class="bento-card rounded-2xl p-8 flex flex-col justify-between group hover-trigger reveal-up reveal-delay-1">
+                        <div class="flex justify-between items-start">
+                            <span class="text-white group-hover:text-gold transition-colors text-3xl"><i class="fas fa-mobile-alt"></i></span>
+                            <span class="text-xs font-sans tracking-[0.2em] text-gray-500 uppercase">02</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-display font-bold mb-2">Mobile First</h3>
+                            <p class="text-gray-400 font-sans text-sm">Adaptare perfectă pe orice ecran. Peste 80% din vizitatori sunt pe telefon.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Mic 2 -->
+                    <div class="bento-card rounded-2xl p-8 flex flex-col justify-between group hover-trigger reveal-up">
+                        <div class="flex justify-between items-start">
+                            <span class="text-white group-hover:text-gold transition-colors text-3xl"><i class="fas fa-images"></i></span>
+                            <span class="text-xs font-sans tracking-[0.2em] text-gray-500 uppercase">03</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-display font-bold mb-2">Portofoliu & Galerie</h3>
+                            <p class="text-gray-400 font-sans text-sm">Afișează-ți munca într-un mod spectaculos cu încărcare instantă.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Mare 2 -->
+                    <div class="bento-card rounded-2xl p-8 md:col-span-2 flex flex-col justify-between group hover-trigger reveal-up reveal-delay-1">
+                        <div class="flex justify-between items-start">
+                            <span class="text-gold text-4xl"><i class="fas fa-qrcode"></i></span>
+                            <span class="text-xs font-sans tracking-[0.2em] text-gray-500 uppercase">04</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-6 justify-between items-end">
+                            <div>
+                                <h3 class="text-3xl md:text-4xl font-display font-bold mb-3">Integrări Smart</h3>
+                                <p class="text-gray-400 font-sans text-sm md:text-base max-w-md">Butoane WhatsApp directe, link-uri Social Media fluide și generare de Cod QR pentru salonul/locația ta fizică.</p>
+                            </div>
+                            <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center">
+                                <i class="fas fa-qrcode text-black text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="portofoliu" class="py-32 px-6 md:px-12 bg-surfaceLight border-y border-white/5">
+            <div class="max-w-[1600px] mx-auto">
+                
+                <div class="mb-20 text-center reveal-up">
+                    <h2 class="text-5xl md:text-7xl font-display font-bold mb-6">Lucrări <span class="text-outline">Recente</span></h2>
+                    <p class="text-gray-400 font-sans text-sm tracking-[0.2em] uppercase">Studii de caz & Exemple</p>
+                </div>
+
+                <!-- Vertical Cinematic List -->
+                <div class="space-y-12 md:space-y-24">
+                    
+                    <!-- Proiect 1 -->
+                    <div class="portfolio-card flex flex-col md:flex-row items-center gap-8 md:gap-16 hover-trigger reveal-up">
+                        <div class="w-full md:w-3/5 portfolio-img-wrapper rounded-2xl aspect-[4/3] md:aspect-[16/9] relative">
+                            <div class="absolute inset-0 bg-black/20 z-10 group-hover:bg-transparent transition-colors"></div>
+                            <img src="https://images.unsplash.com/photo-1521590832167-7bfc17484d20?q=80&w=1200&auto=format&fit=crop" alt="Salon Frizerie" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-full md:w-2/5 flex flex-col">
+                            <span class="text-gold text-xs font-sans tracking-[0.2em] uppercase mb-4">Design / Dezvoltare</span>
+                            <h3 class="text-4xl md:text-5xl font-display font-bold mb-4">Salon Frizerie</h3>
+                            <p class="text-gray-400 font-sans text-sm leading-relaxed mb-8">Un website modern axat pe prezentarea serviciilor de frizerie și atragerea programărilor, cu un design dark-mode elegant.</p>
+                            <span class="text-white text-sm font-sans border-b border-white/30 w-fit pb-1 group-hover:border-gold transition-colors">Vezi Demo <i class="fas fa-arrow-right ml-2 text-xs"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Proiect 2 -->
+                    <div class="portfolio-card flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16 hover-trigger reveal-up">
+                        <div class="w-full md:w-3/5 portfolio-img-wrapper rounded-2xl aspect-[4/3] md:aspect-[16/9] relative">
+                            <div class="absolute inset-0 bg-black/20 z-10 group-hover:bg-transparent transition-colors"></div>
+                            <img src="https://images.unsplash.com/photo-1512496115841-a019d0159f4e?q=80&w=1200&auto=format&fit=crop" alt="Studio Makeup" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-full md:w-2/5 flex flex-col items-start md:items-end md:text-right">
+                            <span class="text-gold text-xs font-sans tracking-[0.2em] uppercase mb-4">Identitate / Web</span>
+                            <h3 class="text-4xl md:text-5xl font-display font-bold mb-4">Studio Makeup</h3>
+                            <p class="text-gray-400 font-sans text-sm leading-relaxed mb-8">O platformă curată și luminoasă pentru un artist makeup, punând accent puternic pe o galerie de portofoliu fluidă.</p>
+                            <span class="text-white text-sm font-sans border-b border-white/30 w-fit pb-1 group-hover:border-gold transition-colors">Vezi Demo <i class="fas fa-arrow-right ml-2 text-xs"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Proiect 3 -->
+                    <div class="portfolio-card flex flex-col md:flex-row items-center gap-8 md:gap-16 hover-trigger reveal-up">
+                        <div class="w-full md:w-3/5 portfolio-img-wrapper rounded-2xl aspect-[4/3] md:aspect-[16/9] relative">
+                            <div class="absolute inset-0 bg-black/20 z-10 group-hover:bg-transparent transition-colors"></div>
+                            <img src="https://images.unsplash.com/photo-1598371839696-5e5bb00d0f53?q=80&w=1200&auto=format&fit=crop" alt="Tattoo Artist" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-full md:w-2/5 flex flex-col">
+                            <span class="text-gold text-xs font-sans tracking-[0.2em] uppercase mb-4">Portofoliu / Booking</span>
+                            <h3 class="text-4xl md:text-5xl font-display font-bold mb-4">Tattoo Artist</h3>
+                            <p class="text-gray-400 font-sans text-sm leading-relaxed mb-8">Design îndrăzneț și asimetric pentru un studio de tatuaje, cu integrare directă către conturile de social media.</p>
+                            <span class="text-white text-sm font-sans border-b border-white/30 w-fit pb-1 group-hover:border-gold transition-colors">Vezi Demo <i class="fas fa-arrow-right ml-2 text-xs"></i></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="despre" class="py-32 px-6 md:px-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+                
+                <div class="reveal-up">
+                    <h2 class="text-4xl md:text-6xl font-display font-bold mb-8 leading-[1.1]">
+                        Construim online,<br>
+                        <span class="text-gold">creștem afaceri.</span>
+                    </h2>
+                    
+                    <div class="space-y-6 text-gray-400 font-sans text-base md:text-lg font-light leading-relaxed">
+                        <p>
+                            Suntem <strong>CMN WebDesigner</strong>, o agenție boutique dedicată exclusiv afacerilor locale și micilor antreprenori care doresc o imagine digitală cu adevărat premium.
+                        </p>
+                        <p>
+                            Nu ne bazăm pe template-uri plictisitoare. Fiecare site este desenat cu atenție la detalii, optimizat la perfecție pentru telefon și construit să funcționeze impecabil. Oferim calitatea agențiilor mari, adaptată nevoilor tale reale.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stats Premium Grid -->
+                <div class="grid grid-cols-2 gap-4 reveal-up reveal-delay-1">
+                    <div class="bg-surface border border-white/5 rounded-2xl p-8 flex flex-col items-center justify-center text-center hover-trigger hover:border-gold/30 transition-colors">
+                        <span class="text-4xl md:text-5xl font-display font-bold text-white mb-2">100<span class="text-gold">%</span></span>
+                        <span class="text-[10px] md:text-xs font-sans uppercase tracking-[0.2em] text-gray-500">Design Custom</span>
+                    </div>
+                    <div class="bg-surface border border-white/5 rounded-2xl p-8 flex flex-col items-center justify-center text-center hover-trigger hover:border-gold/30 transition-colors">
+                        <span class="text-4xl md:text-5xl font-display font-bold text-white mb-2"><i class="fas fa-mobile-alt text-gold"></i></span>
+                        <span class="text-[10px] md:text-xs font-sans uppercase tracking-[0.2em] text-gray-500">Mobile First</span>
+                    </div>
+                    <div class="bg-surface border border-white/5 rounded-2xl p-8 flex flex-col items-center justify-center text-center hover-trigger hover:border-gold/30 transition-colors">
+                        <span class="text-4xl md:text-5xl font-display font-bold text-white mb-2">SEO</span>
+                        <span class="text-[10px] md:text-xs font-sans uppercase tracking-[0.2em] text-gray-500">Structură Curată</span>
+                    </div>
+                    <div class="bg-surface border border-white/5 rounded-2xl p-8 flex flex-col items-center justify-center text-center hover-trigger hover:border-gold/30 transition-colors">
+                        <span class="text-4xl md:text-5xl font-display font-bold text-white mb-2"><i class="fas fa-headset text-gold"></i></span>
+                        <span class="text-[10px] md:text-xs font-sans uppercase tracking-[0.2em] text-gray-500">Suport Dedicat</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact" class="py-40 px-6 md:px-12 bg-black border-t border-white/10 text-center relative">
+            <!-- Glow background -->
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[300px] bg-gold/10 blur-[150px] pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto reveal-up relative z-10">
+                <span class="text-xs font-sans tracking-[0.3em] text-gold uppercase block mb-6">Proiectul Tău Începe Aici</span>
+                
+                <h2 class="text-6xl md:text-[8rem] font-display font-bold leading-none mb-12">
+                    <span class="text-outline">SĂ</span> LUCRĂM.
+                </h2>
+                
+                <div class="flex justify-center mt-12">
+                    <a href="https://wa.me/40700000000" target="_blank" class="hover-trigger relative px-12 py-5 bg-white text-black rounded-full font-sans font-bold uppercase tracking-[0.1em] text-sm flex items-center gap-3 hover:scale-105 transition-transform duration-300">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        Scrie-ne pe WhatsApp
+                    </a>
+                </div>
+
+                <div class="mt-24 flex justify-center gap-12">
+                    <a href="#" class="hover-trigger text-gray-600 hover:text-gold transition-colors text-2xl"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover-trigger text-gray-600 hover:text-gold transition-colors text-2xl"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover-trigger text-gray-600 hover:text-gold transition-colors text-2xl"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-10 bg-black border-t border-white/5">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-display font-bold text-white leading-none">CMN</span>
+            </div>
+            <p class="text-gray-600 font-sans text-[10px] md:text-xs uppercase tracking-[0.2em]">
+                &copy; <span id="year"></span> CMN Studio. Toate drepturile rezervate.
+            </p>
+            <div class="text-[10px] font-sans tracking-[0.2em] uppercase text-gray-600">
+                Design <i class="fas fa-bolt text-gold mx-1"></i> România
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Setare an
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // --- Noul Cursor Punct (Linie pe Hover) ---
+            const cursor = document.getElementById('cursor');
+            const hoverTriggers = document.querySelectorAll('.hover-trigger, a, button, .bento-card, .portfolio-card');
+
+            if (window.matchMedia('(pointer: fine)').matches) {
+                // Miscare cursor
+                document.addEventListener('mousemove', (e) => {
+                    // Folosim requestAnimationFrame pentru extra fluenta daca dorim, dar transform 3d e rapid
+                    cursor.style.transform = `translate3d(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%), 0)`;
+                });
+
+                // Efect de Hover
+                hoverTriggers.forEach(trigger => {
+                    trigger.addEventListener('mouseenter', () => {
+                        document.body.classList.add('cursor-hover');
+                    });
+                    trigger.addEventListener('mouseleave', () => {
+                        document.body.classList.remove('cursor-hover');
+                    });
+                });
+            }
+
+            // --- Navbar Sticky cu Blur ---
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-black/50', 'backdrop-blur-md', 'border-white/5');
+                    navbar.classList.remove('border-transparent');
+                } else {
+                    navbar.classList.remove('bg-black/50', 'backdrop-blur-md', 'border-white/5');
+                    navbar.classList.add('border-transparent');
+                }
+            });
+
+            // --- Meniu Mobile ---
+            const mobileBtn = document.getElementById('mobile-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const lines = mobileBtn.querySelectorAll('span');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                    
+                    lines[0].style.transform = 'translateY(4px) rotate(45deg)';
+                    lines[1].style.width = '32px';
+                    lines[1].style.transform = 'translateY(-4px) rotate(-45deg)';
+                    
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                    
+                    lines[0].style.transform = 'none';
+                    lines[1].style.width = '20px';
+                    lines[1].style.transform = 'none';
+                    
+                    document.body.style.overflow = 'auto';
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (isMenuOpen) toggleMenu();
+                });
+            });
+
+            // --- Intersection Observer pentru Fade/Reveal (Scroll Animation) ---
+            const revealElements = document.querySelectorAll('.reveal-up');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: unobserve dupa ce apare
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // Declanșează animațiile din prima secțiune la încărcare
+            setTimeout(() => {
+                document.querySelectorAll('section:first-of-type .reveal-up').forEach(el => {
+                    el.classList.add('active');
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
